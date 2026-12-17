@@ -1,0 +1,41 @@
+---
+const { deseos } = Astro.props;
+---
+<div class="rejilla">
+  {deseos.map((d) => (
+    <article class="vidrio">
+      <div class="icono">{d.icono}</div>
+      <h3>{d.titulo}</h3>
+      <p>{d.texto}</p>
+    </article>
+  ))}
+</div>
+
+<style>
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  article {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  article:hover {
+    transform: translateY(-6px);
+  }
+  .icono {
+    font-size: 2.5rem;
+  }
+  h3 {
+    margin: 0.75rem 0 0.5rem;
+    color: var(--oro);
+    font-family: "Playfair Display", serif;
+  }
+  p {
+    margin: 0;
+    color: var(--suave);
+    line-height: 1.5;
+  }
+</style>

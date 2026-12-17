@@ -1,0 +1,49 @@
+---
+const { titulo, subtitulo } = Astro.props;
+---
+<header>
+  <h1>{titulo}</h1>
+  <p class="sub">{subtitulo}</p>
+  <a href="#arbol">Enciende el árbol ↓</a>
+</header>
+
+<style>
+  header {
+    padding: 6rem 1rem 2rem;
+    text-align: center;
+  }
+  .etiqueta {
+    color: var(--oro);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0.5rem 0;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.8rem, 9vw, 6rem);
+    line-height: 1.05;
+    background: linear-gradient(90deg, #fff, var(--oro), #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    color: var(--suave);
+    font-size: 1.1rem;
+  }
+  a {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    background: var(--rojo);
+    color: white;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  a:hover {
+    transform: translateY(-3px);
+  }
+</style>

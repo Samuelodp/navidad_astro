@@ -1,11 +1,56 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Cabecera from "../components/Cabecera.astro";
+import Tarjeta from "../components/Tarjeta.astro";
+import Deseos from "../components/Deseos.astro";
+import Pie from "../components/Pie.astro";
+import Cuenta from "../components/Cuenta.jsx";
+import Arbol from "../components/Arbol.jsx";
+import Felicitador from "../components/Felicitador.jsx";
+import Nieve from "../components/Nieve.jsx";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const deseos = [
+  { icono: "💪", titulo: "Salud", texto: "Que no le falte salud ni a ti ni a los tuyos." },
+  { icono: "✨", titulo: "Ilusión", texto: "Que el 2027 este lleno de alegria y buenas noticias." },
+  { icono: "🫂", titulo: "Gente", texto: "Rodéate de la gente que te quiere y disfruta de cada momento." },
+];
 ---
+<Layout titulo="Feliz Navidad">
+  <Cabecera
+    titulo="Feliz Navidad y feliz año nuevo"
+    
+  />
 
-<Layout>
-	<Welcome />
+  <main>
+    <section>
+      <Cuenta client:load />
+    </section>
+
+    <section>
+      <Tarjeta
+        nombre="Felices fiestas"
+        mensaje="Por un cierre de año lleno de gratitud y un 2027 repleto de nuevas oportunidades.
+¡Feliz Navidad y Felices Fiestas!"
+        firma="Samuel Obejo"
+      />
+    </section>
+
+    <section id="arbol">
+      <h2 class="titulo-seccion">Enciende el árbol</h2>
+      <Arbol client:visible />
+    </section>
+
+    <section>
+      <h2 class="titulo-seccion">Lo que de verdad importa...</h2>
+      <Deseos deseos={deseos} />
+    </section>
+
+    <section>
+      <h2 class="titulo-seccion">Crea tu felicitación</h2>
+      <Felicitador client:visible />
+    </section>
+  </main>
+
+  <Pie anio="2027" />
+  <Nieve client:idle />
 </Layout>

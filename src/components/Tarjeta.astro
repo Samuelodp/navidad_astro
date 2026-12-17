@@ -1,0 +1,30 @@
+---
+const { nombre, mensaje, firma } = Astro.props;
+---
+<div class="tarjeta vidrio">
+  <h2>{nombre}</h2>
+  <p>{mensaje}</p>
+  <span>— {firma}</span>
+</div>
+
+<style>
+  .tarjeta {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  h2 {
+    margin: 0 0 1rem;
+    color: var(--oro);
+    font-family: "Playfair Display", serif;
+  }
+  p {
+    margin: 0 0 1.2rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  span {
+    color: var(--suave);
+  }
+</style>
